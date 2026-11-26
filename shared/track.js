@@ -19,6 +19,41 @@
   try { ctx.tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { /* old browser */ }
   var sent = {};
 
+  // Send gate (26.11.2026): an n8n execution is spent only on a page load that could be a person.
+  // Mail-link scanners (Microsoft Defender / Safe Links above all) fake a mouse move and even scroll, so input
+  // proves nothing, but they run in the time zone America/Los_Angeles and the browser knows its own zone.
+  // Measured 12-26.11 on Trivision + Corz: this gate holds back 185 of 194 scanner loads and 0 of 31 people.
+  // A load outside the zone still goes through after 20 active seconds and 30% scroll, and then everything it
+  // held back is sent. Booking events always go. n8n still classifies whatever arrives (tracking-alerts.md §2b):
+  // the gate saves executions, it is not the verdict. data-human-tz="off" turns it off (a campaign abroad);
+  // a comma list sets other zones.
+  var ALWAYS = { booking_click: 1, booking_opened: 1, booking_scheduled: 1 };
+  var ZONES = document.documentElement.getAttribute('data-human-tz') || 'Asia/Jerusalem,Asia/Tel_Aviv';
+  var open = ZONES === 'off' || ZONES.split(',').indexOf(ctx.tz) >= 0;
+  var held = [];
+  function beacon(body) {
+    // A form body is CORS-safelisted, so the beacon needs no preflight; n8n reads it as body.d.
+    try { navigator.sendBeacon(ENDPOINT, new URLSearchParams({ d: JSON.stringify(body) })); } catch (e) { /* tracking never breaks the page */ }
+  }
+  if (!open) {
+    var gateInput = 0, gateActive = 0, gateScroll = 0;
+    ['pointermove', 'pointerdown', 'wheel', 'touchstart', 'keydown'].forEach(function (ev) {
+      addEventListener(ev, function (e) {
+        if (!e.isTrusted || (e.type === 'pointermove' && !(e.movementX || e.movementY))) return;
+        gateInput = Date.now();
+      }, { passive: true });
+    });
+    var gateTimer = setInterval(function () {
+      var h = document.documentElement;
+      gateScroll = Math.max(gateScroll, (h.scrollTop + innerHeight) / h.scrollHeight);
+      if (document.visibilityState === 'visible' && gateInput && Date.now() - gateInput < 60000) gateActive += 1;
+      if (gateActive < 20 || gateScroll < 0.3) return;
+      open = true;
+      clearInterval(gateTimer);
+      held.splice(0).forEach(beacon);
+    }, 1000);
+  }
+
   function send(name, extra) {
     if (sent[name] || !token) return;
     sent[name] = true;
@@ -26,8 +61,8 @@
     for (var k in ctx) x[k] = ctx[k];
     for (var j in (extra || {})) x[j] = extra[j];
     var body = { event: name, t: token, page: page, s: q.get('s'), at: new Date().toISOString(), extra: x };
-    // A form body is CORS-safelisted, so the beacon needs no preflight; n8n reads it as body.d.
-    try { navigator.sendBeacon(ENDPOINT, new URLSearchParams({ d: JSON.stringify(body) })); } catch (e) { /* tracking never breaks the page */ }
+    if (open || ALWAYS[name]) beacon(body);
+    else held.push(body);
   }
   send('visit');
 

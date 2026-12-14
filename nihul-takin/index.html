@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="he" dir="rtl" data-page="governance">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ניהול תקין ברכש בעמותות | איתמר שושנה, רו"ח</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1B2951; --magenta:#E0157F; --blush:#FDF1F7; --blush-2:#F9DDEB;
+  --text:#2E3858; --muted:#68718C; --line:#ECDDE6;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Rubik,system-ui,sans-serif;font-size:18px;line-height:1.7;color:var(--text);
+  background:linear-gradient(180deg,#FFF7FB 0%,#FFFFFF 30%,#FFFFFF 100%);-webkit-font-smoothing:antialiased}
+:focus-visible{outline:3px solid var(--magenta);outline-offset:3px;border-radius:6px}
+.wrap{width:min(760px,100% - 40px);margin-inline:auto}
+.logo{display:inline-block;width:96px;aspect-ratio:500/243;background:var(--navy);-webkit-mask:url(../assets/logo-white.webp) center/contain no-repeat;mask:url(../assets/logo-white.webp) center/contain no-repeat}
+.logo-u{display:inline-flex;flex-direction:column;gap:6px}
+.logo-u::after{content:"";height:3px;width:52px;background:var(--magenta);border-radius:3px;align-self:center}
+.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.print{font:inherit;font-size:15px;color:var(--navy);background:none;border:1.5px solid var(--navy);border-radius:999px;padding:7px 16px;cursor:pointer}
+.print:hover{background:var(--navy);color:#fff}
+
+header.doc{padding:46px 0 30px;border-bottom:1px solid var(--line)}
+header.doc h1{font-size:clamp(32px,4.6vw,50px);line-height:1.15;margin:0 0 18px;font-weight:800;color:var(--navy)}
+.by{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:16px}
+.by b{color:var(--navy);font-weight:600}
+.lede{font-size:21px;line-height:1.6;color:var(--navy);margin:34px 0 10px}
+
+/* the four questions: a real sequence, so they are numbered */
+ol.q{list-style:none;margin:40px 0 0;padding:0;counter-reset:q}
+ol.q>li{counter-increment:q;position:relative;padding:0 64px 0 0;margin-bottom:46px}
+ol.q>li::before{content:counter(q);position:absolute;right:0;top:-2px;width:44px;height:44px;border-radius:50%;
+  display:grid;place-items:center;font-weight:700;font-size:20px;color:var(--magenta);background:#fff;
+  box-shadow:0 0 0 2px var(--blush-2)}
+ol.q h2{font-size:clamp(22px,2.6vw,27px);line-height:1.3;margin:4px 0 12px;color:var(--navy);font-weight:700}
+ol.q p{margin:0 0 16px}
+.how{background:var(--blush);border-radius:16px;padding:18px 22px;margin:0}
+.how b{display:block;color:var(--magenta);font-size:15px;font-weight:600;margin-bottom:4px}
+
+section.box{margin:20px 0 40px;padding:30px 32px;border-radius:20px;background:#fff;box-shadow:0 24px 50px -34px rgba(27,41,81,.45),0 0 0 1px rgba(27,41,81,.05)}
+section.box h2{font-size:24px;margin:0 0 16px;color:var(--navy)}
+section.box ul{list-style:none;margin:0;padding:0}
+section.box li{position:relative;padding:10px 34px 10px 0;border-top:1px solid #F3E8EE}
+section.box li:first-child{border-top:0}
+.falls li::before{content:"";position:absolute;right:4px;top:21px;width:14px;height:3px;border-radius:3px;background:var(--magenta)}
+.ask li::before{content:"";position:absolute;right:0;top:15px;width:18px;height:18px;border-radius:5px;border:2px solid var(--navy)}
+
+.close{background:var(--navy);color:#fff;border-radius:22px;padding:34px 32px;margin:10px 0 40px}
+.close p{margin:0 0 22px;font-size:20px;line-height:1.6;color:#fff}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--magenta);color:#fff;text-decoration:none;font-weight:600;font-size:17px;padding:14px 28px;border-radius:999px;box-shadow:0 12px 26px -12px rgba(224,21,127,.7)}
+.btn:hover{transform:translateY(-1px)}
+.btn svg{width:18px;height:18px}
+.foot{padding:10px 0 40px;text-align:center}
+
+@media (max-width:600px){
+  body{font-size:17px}
+  ol.q>li{padding-right:54px}
+  ol.q>li::before{width:38px;height:38px;font-size:18px}
+  section.box,.close{padding:24px 22px}
+}
+@media print{
+  body{background:#fff;font-size:12pt}
+  .print,.close .btn{display:none}
+  .close{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+  .close p{color:var(--navy)}
+  ol.q>li,section.box{break-inside:avoid}
+  section.box{box-shadow:none;border:1px solid var(--line)}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <span class="logo-u"><span class="logo" role="img" aria-label="Corz"></span></span>
+    <button class="print" type="button" onclick="window.print()">שמירה כ-PDF</button>
+  </div>
+
+  <header class="doc">
+    <h1>ניהול תקין ברכש בעמותות: מה ביקורת מצפה לראות, ואיך מבטיחים שזה יהיה שם</h1>
+    <div class="by"><b>איתמר שושנה, רו"ח</b></div>
+  </header>
+
+  <p class="lede">כשביקורת בודקת רכש בעמותה, היא לא שואלת אם המחיר היה טוב. היא שואלת אם אפשר להוכיח איך התקבלה ההחלטה. בפועל זה מתכנס לארבע שאלות.</p>
+
+  <ol class="q">
+    <li>
+      <h2>אילו הצעות מחיר נבדקו?</h2>
+      <p>הביקורת מצפה לראות את ההצעות עצמן, במספר שהנוהל של הארגון דורש לפי גובה ההוצאה.</p>
+      <p class="how"><b>איך מבטיחים</b>מדרג הצעות המחיר מוגדר במערכת לפי הדרישה הארגונית ונאכף בכל הזמנה. ההצעות מושוות במקום אחד ונשמרות יחד עם ההזמנה.</p>
+    </li>
+    <li>
+      <h2>למה נבחר הספק הזה, ומה קרה כשחרגו מהנוהל?</h2>
+      <p>חריגה מהנוהל היא לא הבעיה. חריגה בלי נימוק כתוב מזמן ההחלטה היא הבעיה.</p>
+      <p class="how"><b>איך מבטיחים</b>כל סטייה מהנוהל מנוטרת, והסיבה שלה מתועדת בזמן אמת. דוח חריגים מראה להנהלה ולוועדת הביקורת מה חרג, מתי ולמה.</p>
+    </li>
+    <li>
+      <h2>מי אישר, ומתי?</h2>
+      <p>האישור צריך להינתן לפני ההתחייבות לספק, על ידי מי שמוסמך לכך, ומול סעיף תקציבי מוגדר. חתימה על חשבונית אחרי שהעבודה בוצעה היא לא אישור, היא דיווח.</p>
+      <p class="how"><b>איך מבטיחים</b>כל הזמנה נבדקת מול התקציב ועוברת סבב חתימות של מורשי החתימה, בחתימה אלקטרונית מאושרת על כל המסמכים, גם מהטלפון.</p>
+    </li>
+    <li>
+      <h2>איפה המסמכים, והאם אפשר לסמוך עליהם?</h2>
+      <p>ביקורת צריכה את שרשרת המסמכים המלאה של כל תשלום, ולדעת שאף אחד לא שינה אותה בדיעבד.</p>
+      <p class="how"><b>איך מבטיחים</b>הצעות, הזמנה, אישורים וחשבונית נשמרים יחד, נעולים ומוצפנים, בארכיון מאושר על ידי רשות המסים.</p>
+    </li>
+  </ol>
+
+  <section class="box falls">
+    <h2>איפה זה נופל בדרך כלל</h2>
+    <ul>
+      <li>הזמנות שיוצאות בטלפון או בוואטסאפ, והמסמך הראשון הוא החשבונית</li>
+      <li>הצעות מחיר שנשארות בתיבת המייל של מי שביקש אותן</li>
+      <li>אישורים בדיעבד, אחרי שהספק כבר סיפק</li>
+      <li>חריגות מהנוהל שאף אחד לא רשם למה</li>
+    </ul>
+  </section>
+
+  <section class="box ask">
+    <h2>מה כדאי לבקש מעמותה שאתם מלווים</h2>
+    <ul>
+      <li>נוהל רכש כתוב, עם מדרגות סכום ומספר הצעות</li>
+      <li>רשימת מורשי חתימה מעודכנת, ומי מאשר מה</li>
+      <li>מסלול אחד לכל הזמנה: בקשה, הצעות, אישור, הזמנה, חשבונית</li>
+      <li>יכולת להפיק, לכל תשלום, את שרשרת המסמכים שלו</li>
+    </ul>
+  </section>
+
+  <div class="close">
+    <p>כך עובדות עמותות על CORZ, שכבה ארגונית מלאה לרכש ולכספים שיושבת מעל המערכת הכספית הקיימת. רוצים לראות איך זה נראה אצל עמותה שאתם מלווים?</p>
+    <a class="btn" href="#book" data-book><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>לתיאום שיחה קצרה עם איתמר</a>
+  </div>
+
+  <footer class="foot"><span class="logo-u"><span class="logo" role="img" aria-label="Corz"></span></span></footer>
+</div>
+<script src="../shared/track.js"></script>
+</body>
+</html>

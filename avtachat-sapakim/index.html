@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="he" dir="rtl" data-page="security">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>דף עובדות אבטחה: ערוץ הספקים | CORZ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1B2951; --magenta:#E0157F; --blush:#FDF1F7; --blush-2:#F9DDEB;
+  --text:#2E3858; --muted:#68718C; --line:#ECDDE6;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Rubik,system-ui,sans-serif;font-size:18px;line-height:1.7;color:var(--text);
+  background:linear-gradient(180deg,#FFF7FB 0%,#FFFFFF 30%,#FFFFFF 100%);-webkit-font-smoothing:antialiased}
+:focus-visible{outline:3px solid var(--magenta);outline-offset:3px;border-radius:6px}
+.wrap{width:min(760px,100% - 40px);margin-inline:auto}
+.logo{display:inline-block;width:96px;aspect-ratio:500/243;background:var(--navy);-webkit-mask:url(../assets/logo-white.webp) center/contain no-repeat;mask:url(../assets/logo-white.webp) center/contain no-repeat}
+.logo-u{display:inline-flex;flex-direction:column;gap:6px}
+.logo-u::after{content:"";height:3px;width:52px;background:var(--magenta);border-radius:3px;align-self:center}
+.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.print{font:inherit;font-size:15px;color:var(--navy);background:none;border:1.5px solid var(--navy);border-radius:999px;padding:7px 16px;cursor:pointer}
+.print:hover{background:var(--navy);color:#fff}
+
+header.doc{padding:46px 0 30px;border-bottom:1px solid var(--line)}
+header.doc h1{font-size:clamp(32px,4.6vw,50px);line-height:1.15;margin:0 0 18px;font-weight:800;color:var(--navy)}
+.by{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:16px}
+.by b{color:var(--navy);font-weight:600}
+.lede{font-size:21px;line-height:1.6;color:var(--navy);margin:34px 0 10px}
+
+/* the four questions: a real sequence, so they are numbered */
+ol.q{list-style:none;margin:40px 0 0;padding:0;counter-reset:q}
+ol.q>li{counter-increment:q;position:relative;padding:0 64px 0 0;margin-bottom:46px}
+ol.q>li::before{content:counter(q);position:absolute;right:0;top:-2px;width:44px;height:44px;border-radius:50%;
+  display:grid;place-items:center;font-weight:700;font-size:20px;color:var(--magenta);background:#fff;
+  box-shadow:0 0 0 2px var(--blush-2)}
+ol.q h2{font-size:clamp(22px,2.6vw,27px);line-height:1.3;margin:4px 0 12px;color:var(--navy);font-weight:700}
+ol.q p{margin:0 0 16px}
+.how{background:var(--blush);border-radius:16px;padding:18px 22px;margin:0}
+.how b{display:block;color:var(--magenta);font-size:15px;font-weight:600;margin-bottom:4px}
+
+section.box{margin:20px 0 40px;padding:30px 32px;border-radius:20px;background:#fff;box-shadow:0 24px 50px -34px rgba(27,41,81,.45),0 0 0 1px rgba(27,41,81,.05)}
+section.box h2{font-size:24px;margin:0 0 16px;color:var(--navy)}
+section.box ul{list-style:none;margin:0;padding:0}
+section.box li{position:relative;padding:10px 34px 10px 0;border-top:1px solid #F3E8EE}
+section.box li:first-child{border-top:0}
+.falls li::before{content:"";position:absolute;right:4px;top:21px;width:14px;height:3px;border-radius:3px;background:var(--magenta)}
+.ask li::before{content:"";position:absolute;right:0;top:15px;width:18px;height:18px;border-radius:5px;border:2px solid var(--navy)}
+
+.close{background:var(--navy);color:#fff;border-radius:22px;padding:34px 32px;margin:10px 0 40px}
+.close p{margin:0 0 22px;font-size:20px;line-height:1.6;color:#fff}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--magenta);color:#fff;text-decoration:none;font-weight:600;font-size:17px;padding:14px 28px;border-radius:999px;box-shadow:0 12px 26px -12px rgba(224,21,127,.7)}
+.btn:hover{transform:translateY(-1px)}
+.btn svg{width:18px;height:18px}
+.foot{padding:10px 0 40px;text-align:center}
+
+@media (max-width:600px){
+  body{font-size:17px}
+  ol.q>li{padding-right:54px}
+  ol.q>li::before{width:38px;height:38px;font-size:18px}
+  section.box,.close{padding:24px 22px}
+}
+@media print{
+  body{background:#fff;font-size:12pt}
+  .print,.close .btn{display:none}
+  .close{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+  .close p{color:var(--navy)}
+  ol.q>li,section.box{break-inside:avoid}
+  section.box{box-shadow:none;border:1px solid var(--line)}
+}
+
+/* security page additions: the route of a file and the principles */
+.oneline{background:var(--blush);border-radius:16px;padding:20px 24px;margin:34px 0 10px;font-size:20px;line-height:1.6;color:var(--navy)}
+.oneline b{color:var(--magenta)}
+h2.sec{font-size:clamp(24px,2.8vw,30px);line-height:1.3;margin:48px 0 14px;color:var(--navy);font-weight:700}
+.res{margin:6px 0 0;padding:0;list-style:none}
+.res li{margin:4px 0}
+.res .ok{color:var(--navy);font-weight:600}
+.res .bad{color:var(--magenta);font-weight:600}
+dl.rules{margin:14px 0 0}
+dl.rules>div{padding:16px 0;border-top:1px solid #F3E8EE}
+dl.rules>div:first-child{border-top:0}
+dl.rules dt{font-weight:700;color:var(--navy);margin-bottom:4px}
+dl.rules dd{margin:0}
+.note{border-right:4px solid var(--magenta);padding:4px 18px 4px 0;margin:24px 0;color:var(--navy)}
+.contact{margin:16px 0 0;font-size:16px;color:#fff;opacity:.85}
+.contact a{color:#fff}
+@media print{.contact a{color:var(--navy)} .contact{color:var(--navy)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <span class="logo-u"><span class="logo" role="img" aria-label="Corz"></span></span>
+    <button class="print" type="button" onclick="window.print()">שמירה כ-PDF</button>
+  </div>
+
+  <header class="doc">
+    <h1>דף עובדות אבטחה: ערוץ הספקים</h1>
+    <div class="by"><b>מה קורה לכל קובץ וקישור שנכנס לארגון דרך פורטל CORZ</b></div>
+  </header>
+
+  <p class="oneline"><b>בשורה אחת:</b> כל קובץ שנכנס מספק, במייל, בקישור או בהעלאה לפורטל, עובר לאזור מבודד (DMZ) ונסרק לפני שמישהו בארגון רואה אותו. קובץ חשוד נחסם, והארגון מקבל חיווי.</p>
+
+  <h2 class="sec">הפרצה שהשכבה סוגרת</h2>
+  <p>כספים ורכש מקבלים כל יום קבצים וקישורים מגורמים חיצוניים, והתפקיד שלהם הוא לפתוח אותם. כתובת החשבוניות ידועה לכל ספק, וחשבונית היא פיתיון מוכר בהתחזות.</p>
+  <p>ב-CORZ העובד לא פותח את הקובץ: הקובץ נפתח, נסרק ונקרא אצלנו.</p>
+
+  <h2 class="sec">המסלול של קובץ</h2>
+  <ol class="q">
+    <li>
+      <h2>כניסה</h2>
+      <p>קובץ מצורף למייל, קישור במייל, או העלאה של ספק לפורטל.</p>
+    </li>
+    <li>
+      <h2>אזור מבודד (DMZ)</h2>
+      <p>הקובץ מועבר לאזור מבודד לפני שהוא נקרא או נשמר.</p>
+    </li>
+    <li>
+      <h2>סריקת נוזקות</h2>
+      <p>בצד השרת, לפי תוכן הקובץ ולא רק לפי הכתובת שממנה הגיע.</p>
+    </li>
+    <li>
+      <h2>תוצאה</h2>
+      <ul class="res">
+        <li><span class="ok">תקין:</span> נקרא ונשמר, והמשתמש מקבל תשובה.</li>
+        <li><span class="bad">חשוד:</span> נחסם, והארגון מקבל חיווי.</li>
+      </ul>
+    </li>
+  </ol>
+
+  <section class="box">
+    <h2>העקרונות</h2>
+    <dl class="rules">
+      <div><dt>סריקה לפני קריאה</dt><dd>כל קובץ נסרק לפני שהוא נקרא או נשמר. קובץ שלא עבר סריקה לא מגיע לעובד.</dd></div>
+      <div><dt>קובץ חשוד חוסם את כל המייל</dt><dd>שום קובץ מהמייל לא נשמר, גם לא חשבונית תקינה שהגיעה איתו, כי מייל כזה הוא כנראה התחזות.</dd></div>
+      <div><dt>בלי תשובה לשולח</dt><dd>שולח של מייל שנחסם לא מקבל שום אישור, כדי שלא ידע שהכתובת פעילה ושהקובץ נבדק.</dd></div>
+      <div><dt>נכשל סגור</dt><dd>כשהסריקה לא זמינה, הקובץ ממתין. מה שלא נסרק לא נקרא, גם במחיר עיכוב של חשבונית.</dd></div>
+      <div><dt>קובץ מוגן בסיסמה או פגום</dt><dd>קובץ שאי אפשר לסרוק לא נקרא ולא נשמר.</dd></div>
+      <div><dt>קישורים נפתחים אצלנו</dt><dd>הפורטל פותח את הקישור, לא העובד: רק https, בלי כתובות פנימיות, בלי הרצת קוד, בלי מילוי טפסים ובלי התחברות לשום אתר.</dd></div>
+      <div><dt>בלי טעינה חיצונית</dt><dd>תצוגת המייל בפורטל לא טוענת תוכן מהאינטרנט, כך שהשולח לא יודע שהמייל נפתח.</dd></div>
+    </dl>
+  </section>
+
+  <section class="box falls">
+    <h2>החיווי בצד הארגון</h2>
+    <ul>
+      <li>המייל מופיע ברשימת "מיילים שלא נקלטו", עם הסיבה "קובץ חשוד נחסם".</li>
+      <li>התראה בפורטל למשתמשים שמטפלים בהגשות.</li>
+      <li>מייל למנהלי המערכת של הארגון: שולח, נושא, מועד, שם הקובץ ושם האיום.</li>
+      <li>קישורים בהתראה מופיעים כטקסט ואינם לחיצים.</li>
+    </ul>
+  </section>
+
+  <section class="box falls">
+    <h2>ומסביב</h2>
+    <ul>
+      <li>CORZ מוסמכת ISO 27001.</li>
+      <li>כניסה לפורטל באימות דו-שלבי: מייל, SMS, אפליקציית אימות או SSO ארגוני.</li>
+      <li>פרטי הספק מאומתים מול רשות המסים כבר ברישום.</li>
+      <li>המסמכים נשמרים נעולים ומוצפנים בארכיון מאושר רשות המסים.</li>
+    </ul>
+  </section>
+
+  <p class="note">השכבה משלימה את מערך האבטחה הקיים בארגון. היא סוגרת את ערוץ הספקים, ולא מחליפה את אבטחת המייל הארגונית.</p>
+
+  <h2 class="sec">וגם הרכש והכספים יודו לכם על השדרוג</h2>
+  <p>אותו ערוץ שנסגר מבחינת אבטחה הוא בשבילם פורטל עבודה מלא: מהצעת המחיר, דרך ההזמנה והאישורים, ועד חשבונית שנקלטת במערכת הכספית בלי הקלדה.</p>
+
+  <div class="close">
+    <p>רוצים לראות את זה עובד?</p>
+    <a class="btn" href="#book" data-book><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>לתיאום שיחה קצרה עם איתמר</a>
+    <p class="contact">איתמר שושנה, מנכ"ל CORZ · <a href="mailto:itamar@corz.app">itamar@corz.app</a> · <a href="https://corz.ai">corz.ai</a></p>
+  </div>
+
+  <footer class="foot"><span class="logo-u"><span class="logo" role="img" aria-label="Corz"></span></span></footer>
+</div>
+<script src="../shared/track.js"></script>
+</body>
+</html>

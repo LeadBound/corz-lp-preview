@@ -154,8 +154,10 @@
   var fab = document.createElement('button');
   fab.type = 'button';
   fab.className = 'book-fab';
-  fab.setAttribute('aria-label', 'קביעת פגישה עם איתמר');
-  fab.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>קביעת פגישה עם איתמר</span>';
+  // Itamar 19.12: on the fact sheet and the governance page the circle offers a short call, not a meeting.
+  var fabText = page === 'security' || page === 'governance' ? 'תיאום שיחה קצרה עם איתמר' : 'קביעת פגישה עם איתמר';
+  fab.setAttribute('aria-label', fabText);
+  fab.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>' + fabText + '</span>';
   fab.addEventListener('click', openBooking);
   document.body.appendChild(fab);
 
